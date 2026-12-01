@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DAYONE — Every story starts somewhere</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,600;0,800;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#fff6ea;--peach:#ffd9b8;--sun:#ff9a5a;--burnt:#c2500f;--ink:#3b2314;--beige:#efdcc4;--paper:#fffdf8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.55 'DM Sans',sans-serif;color:var(--ink);background:linear-gradient(160deg,#ffe9d2 0%,#ffcfa6 45%,#ff9f6b 100%) fixed;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(circle at 20% 10%,#fff6 0,transparent 40%),radial-gradient(circle at 85% 80%,#ffb07a88 0,transparent 45%);animation:drift 18s ease-in-out infinite alternate;pointer-events:none;z-index:-1}
+@keyframes drift{to{transform:translate(-3%,2%) scale(1.06)}}
+h1,h2,h3{font-family:'Playfair Display',serif;margin:0;line-height:1.1}
+.hand{font-family:Caveat,cursive;font-weight:600}
+a{color:inherit}
+nav{display:flex;align-items:center;justify-content:space-between;padding:14px 5vw;position:sticky;top:0;z-index:20;background:#fff6eacc;backdrop-filter:blur(10px);border-bottom:1px dashed #c2500f55}
+.logo{font:800 26px 'Playfair Display',serif;text-decoration:none;color:var(--burnt);letter-spacing:.5px}.logo small{font:600 18px Caveat;color:var(--ink);margin-left:6px}
+.links{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.menu{display:none}
+@media(max-width:700px){.menu{display:block}.links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--cream);padding:14px 5vw;flex-direction:column;align-items:stretch}.links.open{display:flex}}
+.btn{border:0;cursor:pointer;font:700 15px 'DM Sans';padding:11px 20px;border-radius:999px;background:var(--burnt);color:#fff;text-decoration:none;display:inline-block;transition:transform .2s,box-shadow .2s;box-shadow:0 4px 0 #7a2f05}
+.btn:hover{transform:translateY(-2px) rotate(-1deg);box-shadow:0 7px 0 #7a2f05}.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #7a2f05}
+.btn.ghost{background:transparent;color:var(--burnt);box-shadow:inset 0 0 0 2px var(--burnt)}.btn.ghost:hover{box-shadow:inset 0 0 0 2px var(--burnt)}
+.btn.sm{padding:7px 14px;font-size:13px;box-shadow:none}.btn[disabled]{opacity:.5;pointer-events:none}
+main{padding:30px 5vw 80px;max-width:1200px;margin:auto}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center;min-height:70vh}
+@media(max-width:850px){.hero{grid-template-columns:1fr}}
+.hero h1{font-size:clamp(46px,8vw,92px);font-weight:800;color:var(--burnt)}
+.hero h2{font-size:clamp(24px,3.4vw,38px);font-style:italic;font-weight:500;margin:10px 0 18px}
+.hero p{max-width:46ch;font-size:18px}.cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}
+.collage{position:relative;height:460px}
+.pol{background:var(--paper);padding:12px 12px 14px;box-shadow:0 10px 25px #5b2a0a40;border-radius:3px;position:relative;transition:transform .3s,box-shadow .3s}
+.pol:hover{transform:rotate(0) scale(1.04)!important;z-index:5;box-shadow:0 18px 35px #5b2a0a55}
+.pol .ph{aspect-ratio:1;background:linear-gradient(135deg,var(--c1),var(--c2));display:grid;place-items:center;font-size:64px;overflow:hidden}
+.pol .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.pol .cap{font:600 22px Caveat;margin-top:8px;text-align:center}
+.collage .pol{position:absolute;width:190px}
+.tape{position:absolute;top:-12px;left:50%;width:70px;height:22px;background:#ffd98a99;transform:translateX(-50%) rotate(-3deg)}
+.float{position:fixed;font-size:26px;opacity:.55;animation:fl 9s linear infinite;pointer-events:none;z-index:0}
+@keyframes fl{from{transform:translateY(105vh) rotate(0)}to{transform:translateY(-10vh) rotate(360deg)}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px;margin:50px 0}
+.card{background:var(--paper);border-radius:18px 4px 18px 4px;padding:26px;box-shadow:0 8px 24px #5b2a0a26;border:1px solid #fff}
+.card h3{font-size:24px;margin:8px 0}.card .ic{font-size:36px}
+section.how{margin:70px 0}section.how h2{font-size:42px;margin-bottom:24px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px}
+.step{border-left:3px solid var(--burnt);padding:4px 16px}.step b{font:600 26px Caveat;color:var(--burnt)}
+footer{text-align:center;padding:40px 5vw;background:#3b2314;color:var(--peach)}footer .hand{font-size:26px}
+.panel{background:var(--paper);border-radius:22px;padding:30px;max-width:520px;margin:30px auto;box-shadow:0 14px 40px #5b2a0a33}
+.panel h2{font-size:34px;margin-bottom:6px}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 5px}
+input,textarea,select{width:100%;padding:12px 14px;border:2px solid var(--beige);border-radius:12px;background:#fffaf2;font:inherit;color:var(--ink)}
+input:focus,textarea:focus{outline:none;border-color:var(--sun)}
+.err{color:#b3261e;font-size:14px;min-height:20px;margin-top:8px}
+.wallhead{display:flex;flex-wrap:wrap;gap:26px;align-items:center;background:var(--paper);padding:24px;border-radius:24px;box-shadow:0 10px 30px #5b2a0a2e;margin-bottom:30px;position:relative}
+.wallhead .cover{width:150px;height:150px;border-radius:50%;object-fit:cover;border:6px solid var(--peach);background:var(--peach)}
+.wallhead h1{font-size:clamp(30px,5vw,50px);color:var(--burnt)}
+.timer{margin-left:auto;text-align:center}.timer .digits{display:flex;gap:8px}
+.timer .d{background:var(--ink);color:var(--peach);border-radius:12px;padding:8px 12px;font:800 30px 'Playfair Display';min-width:62px}
+.timer .d small{display:block;font:500 10px 'DM Sans';opacity:.7}
+.locked-badge{background:var(--ink);color:#fff;padding:14px 22px;border-radius:14px;animation:lockpop .8s cubic-bezier(.2,1.6,.4,1)}
+@keyframes lockpop{from{transform:scale(.3) rotate(-12deg);opacity:0}}
+.board{columns:3 260px;column-gap:28px}
+.board .mem{break-inside:avoid;margin:0 0 34px;animation:pin .5s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes pin{from{opacity:0;transform:translateY(-30px) rotate(6deg) scale(.9)}}
+.mem .body{font-size:15px;padding:4px 4px 0}.mem .meta{font-size:12px;opacity:.7;display:flex;justify-content:space-between;gap:6px;margin-top:6px}
+.sticker{position:absolute;right:-8px;top:-14px;font-size:34px;transform:rotate(14deg);filter:drop-shadow(0 3px 2px #0003)}
+.rx{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.rx button{border:1.5px solid var(--beige);background:#fff;border-radius:99px;padding:2px 9px;cursor:pointer;font-size:15px;transition:transform .15s}
+.rx button:hover{transform:scale(1.2)}.rx button.on{background:var(--peach);border-color:var(--sun)}
+.top{box-shadow:0 0 0 4px #ffc94d,0 12px 28px #5b2a0a55!important}
+.fab{position:fixed;right:22px;bottom:22px;z-index:15;font-size:17px;padding:15px 26px}
+.modal{position:fixed;inset:0;background:#3b231499;display:grid;place-items:center;z-index:50;padding:14px;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.modal .box{background:var(--paper);border-radius:22px;padding:26px;width:min(520px,100%);max-height:94vh;overflow:auto;animation:pop .35s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{from{transform:scale(.8) rotate(-3deg);opacity:0}}
+.drop{border:3px dashed var(--sun);border-radius:16px;padding:22px;text-align:center;cursor:pointer;background:#fff3e3;transition:.2s}
+.drop.over{background:var(--peach);transform:scale(1.02)}.drop img{max-width:100%;max-height:220px;border-radius:8px}
+.moods{display:flex;gap:8px;flex-wrap:wrap}.moods button{font-size:26px;background:#fff;border:2px solid var(--beige);border-radius:12px;cursor:pointer;padding:4px 8px}.moods button.on{border-color:var(--burnt);background:var(--peach);transform:rotate(-6deg) scale(1.1)}
+#toasts{position:fixed;top:78px;right:14px;z-index:100;display:grid;gap:8px}
+.toast{background:var(--ink);color:#fff;padding:12px 18px;border-radius:12px;box-shadow:0 8px 20px #0004;animation:pop .3s;max-width:320px}.toast.err{background:#b3261e}.toast.ok{background:#2f7d4f}
+.spin{width:36px;height:36px;border:4px solid var(--peach);border-top-color:var(--burnt);border-radius:50%;animation:sp 1s linear infinite;margin:60px auto}@keyframes sp{to{transform:rotate(360deg)}}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:14px 0 40px}.gal img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;cursor:zoom-in;transition:transform .2s}.gal img:hover{transform:scale(1.05) rotate(1deg)}
+.timeline{border-left:3px dotted var(--burnt);margin:20px 0 40px 8px;padding-left:22px}.timeline div{margin:0 0 14px;position:relative}.timeline div::before{content:attr(data-m);position:absolute;left:-40px;top:-2px;font-size:20px;background:var(--cream);border-radius:50%}
+.final{font:italic 600 clamp(26px,4vw,44px) 'Playfair Display';text-align:center;margin:50px auto;max-width:20ch;color:var(--burnt)}
+.stats{display:flex;gap:26px;flex-wrap:wrap;justify-content:center;margin:20px 0}.stats b{font:800 34px 'Playfair Display';display:block;color:var(--burnt)}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.conf{position:fixed;top:-30px;font-size:26px;z-index:90;pointer-events:none;animation:cf 3s ease-in forwards}@keyframes cf{to{transform:translateY(110vh) rotate(720deg)}}
+@media print{nav,.fab,.noprint,.float,#toasts{display:none!important}body{background:#fff}.pol{box-shadow:none;border:1px solid #ccc}body::before{display:none}}
+</style></head><body>
+<div id="toasts"></div><div id="app"></div>
+<script>
+const $=(s,r=document)=>r.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let me=null, timers=[]; const EMO=['❤️','✨','🥹','😂','🫶'], MOODS=['🌅','☕','🌸','📸','🎶','🍕','🌙','💌'];
+const api=async(p,m='GET',b)=>{const r=await fetch('/api'+p,{method:m,headers:{'Content-Type':'application/json'},body:b?JSON.stringify(b):undefined});let j={};try{j=await r.json()}catch{}if(!r.ok){const e=new Error(j.error||'Something went wrong');e.status=r.status;throw e}return j};
+function toast(msg,t=''){const d=document.createElement('div');d.className='toast '+t;d.textContent=msg;$('#toasts').append(d);setTimeout(()=>d.remove(),4200)}
+function confetti(){for(let i=0;i<46;i++){const c=document.createElement('div');c.className='conf';c.textContent=['🎉','✨','🧡','⭐','🌅','🧡'][i%6];c.style.left=Math.random()*100+'vw';c.style.animationDelay=Math.random()*.8+'s';document.body.append(c);setTimeout(()=>c.remove(),4200)}}
+const fmtT=t=>new Date(t).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'});
+const clearTimers=()=>{timers.forEach(clearInterval);timers=[]};
+function shell(inner){
+ $('#app').innerHTML=`<nav><a class="logo" href="#/">DAYONE<small>day one, together</small></a><button class="btn sm ghost menu" onclick="$('.links').classList.toggle('open')">☰ Menu</button>
+ <div class="links">${me?`<a class="btn sm ghost" href="#/dashboard">My walls</a><a class="btn sm" href="#/create">+ New wall</a><button class="btn sm ghost" onclick="logout()">Log out (${esc(me.displayName)})</button>`:`<a class="btn sm ghost" href="#/auth/login">Log in</a><a class="btn sm" href="#/auth/register">Start free</a>`}</div></nav>${inner}`;
+ $('.links')?.addEventListener('click',()=>$('.links').classList.remove('open'))}
+async function logout(){await api('/auth/logout','POST');me=null;toast('See you soon 🧡','ok');location.hash='#/'}
+const polar=(m,{rot=0,tall=false}={})=>m;
+function landing(){
+ shell(`<main>${['🧡','✨','⭐','🌅','🫶','💛'].map((e,i)=>`<span class="float" style="left:${8+i*17}%;animation-delay:${-i*1.7}s;animation-duration:${10+i*2}s">${e}</span>`).join('')}
+ <div class="hero"><div><div class="hand" style="font-size:28px;color:var(--burnt)">a wall for two · open for 24 hours</div><h1>DAYONE</h1><h2>Every story starts somewhere.</h2>
+ <p>Invite the one person who was there. For one day, you both pin photos, notes and tiny moments to a shared scrapbook wall. When the clock runs out, it locks and becomes a keepsake you can keep forever.</p>
+ <div class="cta"><a class="btn" href="#/${me?'create':'auth/register'}">Create Your Story Wall</a><a class="btn ghost" href="#how">Explore How It Works</a></div></div>
+ <div class="collage">
+  <div class="pol" style="left:0;top:20px;transform:rotate(-8deg)"><i class="tape"></i><div class="ph" style="--c1:#ffb37a;--c2:#ff7a45">🌅</div><div class="cap">first sunrise together</div></div>
+  <div class="pol" style="right:0;top:0;transform:rotate(7deg)"><i class="tape"></i><div class="ph" style="--c1:#ffe2b8;--c2:#f6b27a">☕</div><div class="cap">too much coffee</div></div>
+  <div class="pol" style="left:90px;bottom:0;transform:rotate(-2deg);width:220px"><i class="tape"></i><div class="ph" style="--c1:#ffd0c2;--c2:#e8825a">📸</div><div class="cap">we took 40 of these</div></div>
+  <div style="position:absolute;right:20px;bottom:30px;font-size:70px;transform:rotate(12deg)">🫶</div></div></div>
+ <div class="cards"><div class="card"><div class="ic">📸</div><h3>Capture the moment</h3><p>Drop in photos and quick notes while it's still happening — each one becomes a polaroid on the wall.</p></div>
+ <div class="card"><div class="ic">💬</div><h3>Share your side of the story</h3><p>Two people, two perspectives. See what the other pinned and answer with a ❤️, ✨ or 🥹.</p></div>
+ <div class="card"><div class="ic">🔒</div><h3>Keep it forever</h3><p>At exactly 24 hours the server locks the wall. Nothing is lost — it turns into a printable keepsake.</p></div></div>
+ <section class="how" id="how"><h2>How it works</h2><div class="steps"><div class="step"><b>1 · Create</b><p>Name your wall and add a cover photo.</p></div><div class="step"><b>2 · Invite</b><p>Send the private link to your other half.</p></div><div class="step"><b>3 · Pin memories</b><p>24 hours, live-synced for both of you.</p></div><div class="step"><b>4 · It locks</b><p>Share the finished keepsake with anyone.</p></div></div></section></main>
+ <footer><div class="hand">Every beginning deserves to be remembered.</div><div style="opacity:.7;font-size:13px;margin-top:6px">DAYONE · 24-Hour Story Wall</div></footer>`)}
+function auth(mode,next){
+ const reg=mode==='register';
+ shell(`<main><form class="panel" id="f"><h2>${reg?'Make an account':'Welcome back'}</h2><div class="hand" style="font-size:22px;color:var(--burnt)">${reg?'it takes ten seconds':'your walls are waiting'}</div>
+ ${reg?`<label>Display name</label><input name="displayName" required maxlength="40" placeholder="Aarav"><label>Email</label><input name="email" type="email" required>`:''}
+ <label>${reg?'Username':'Username or email'}</label><input name="username" required autocomplete="username" ${reg?'pattern="[A-Za-z0-9_]{3,24}" title="3–24 letters, numbers, underscore"':''}>
+ <label>Password</label><input name="password" type="password" required minlength="${reg?8:1}" autocomplete="${reg?'new':'current'}-password">${reg?'<small>8+ characters, with a letter and a number.</small>':''}
+ <div class="err" id="e"></div><button class="btn" style="width:100%">${reg?'Create account':'Log in'}</button>
+ <p style="text-align:center;font-size:14px">${reg?'Have an account? <a href="#/auth/login">Log in</a>':'New here? <a href="#/auth/register">Register</a>'}</p></form></main>`);
+ $('#f').onsubmit=async ev=>{ev.preventDefault();const b=$('button',ev.target);b.disabled=true;try{const r=await api('/auth/'+mode,'POST',Object.fromEntries(new FormData(ev.target)));me=r.user;toast('Welcome, '+me.displayName+' 🧡','ok');location.hash=next||'#/dashboard'}catch(e){$('#e').textContent=e.message;b.disabled=false}}}
+async function dashboard(){
+ shell('<main><div class="spin"></div></main>');const {walls}=await api('/walls');
+ shell(`<main><h1 style="font-size:44px;margin-bottom:6px">Your walls</h1><div class="hand" style="font-size:24px;color:var(--burnt)">created or joined</div>
+ <div class="cards">${walls.map(w=>`<a class="card" style="text-decoration:none" href="#/wall/${w.id}"><div class="row" style="justify-content:space-between"><span class="ic">${w.isLocked?'🔒':'⏳'}</span><span class="hand" style="font-size:22px">${w.memoryCount} memories</span></div><h3>${esc(w.title)}</h3><p>${esc(w.p1Name)} &amp; ${esc(w.p2Name)}<br><small>${w.isLocked?'Locked keepsake':'Open for '+Math.ceil(w.remainingMs/36e5)+'h more'}</small></p></a>`).join('')||'<div class="card">No walls yet. Start your first one!</div>'}</div>
+ <a class="btn" href="#/create">+ Create a story wall</a></main>`)}
+const readImg=f=>new Promise((ok,no)=>{if(!/^image\/(png|jpe?g|webp|gif)$/.test(f.type))return no(new Error('Please choose a PNG, JPG, WebP or GIF'));if(f.size>12e6)return no(new Error('Image too large (max 12 MB)'));
+ const r=new FileReader();r.onload=()=>{if(f.type==='image/gif')return ok(r.result);const i=new Image();i.onload=()=>{const s=Math.min(1,1600/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.85))};i.onerror=()=>no(new Error('Could not read image'));i.src=r.result};r.readAsDataURL(f)});
+function dropzone(root,onImg){const z=$('.drop',root),inp=$('input[type=file]',root);const take=async f=>{try{const d=await readImg(f);onImg(d);z.innerHTML=`<img src="${d}" alt="preview"><div><small>Click to change</small></div>`}catch(e){toast(e.message,'err')}};
+ z.onclick=()=>inp.click();inp.onchange=()=>inp.files[0]&&take(inp.files[0]);z.ondragover=e=>{e.preventDefault();z.classList.add('over')};z.ondragleave=()=>z.classList.remove('over');z.ondrop=e=>{e.preventDefault();z.classList.remove('over');e.dataTransfer.files[0]&&take(e.dataTransfer.files[0])}}
+function create(){
+ let img=null;shell(`<main><form class="panel" id="f"><h2>Create your story wall</h2><div class="hand" style="font-size:22px;color:var(--burnt)">the clock starts when you press the button</div>
+ <label>Wall title</label><input name="title" required maxlength="80" placeholder="Our first Saturday"><div class="row"><div style="flex:1"><label>Participant 1</label><input name="p1Name" required maxlength="40" value="${esc(me.displayName)}"></div><div style="flex:1"><label>Participant 2</label><input name="p2Name" required maxlength="40"></div></div>
+ <label>First-day date</label><input type="date" name="firstDay" value="${new Date().toISOString().slice(0,10)}"><label>Short description</label><textarea name="description" rows="3" maxlength="400"></textarea>
+ <label>Cover photo (optional)</label><div class="drop">📷 Drag a photo here or click to browse<input type="file" accept="image/*" hidden></div><div class="err" id="e"></div><button class="btn" style="width:100%">Create Your Story Wall</button></form></main>`);
+ dropzone($('#f'),d=>img=d);
+ $('#f').onsubmit=async ev=>{ev.preventDefault();const b=$('button',ev.target);b.disabled=true;try{const r=await api('/walls','POST',{...Object.fromEntries(new FormData(ev.target)),coverImage:img});confetti();toast('Wall created! Now invite your person.','ok');setTimeout(()=>location.hash='#/wall/'+r.wall.id,900)}catch(e){$('#e').textContent=e.message;b.disabled=false}}}
+async function join(id,code){
+ if(!me)return auth('login','#/join/'+id+'/'+code);
+ shell(`<main><div class="panel" style="text-align:center"><div style="font-size:56px">💌</div><h2>You've been invited</h2><p>Someone wants to pin their first day together with you. You'll both have 24 hours to fill the wall.</p><div class="err" id="e"></div><button class="btn" id="j">Join the wall</button></div></main>`);
+ $('#j').onclick=async()=>{try{await api(`/walls/${id}/join`,'POST',{code});confetti();toast('You joined! 🎉','ok');location.hash='#/wall/'+id}catch(e){$('#e').textContent=e.message}}}
+function memCard(m,{wallLocked,top,i=0}){const rot=((i*37)%9-4);const mine=me&&m.reactedBy.some(x=>x.startsWith(me.id+'|'));
+ return `<div class="pol mem ${top?'top':''}" id="m-${m.id}" style="transform:rotate(${rot}deg)"><i class="tape"></i>${m.mood?`<span class="sticker">${esc(m.mood)}</span>`:''}
+ ${m.imageUrl?`<div class="ph"><img src="${esc(m.imageUrl)}" alt="${esc(m.caption)}" loading="lazy" onclick="lightbox(this.src)"></div>`:''}
+ ${m.caption?`<div class="cap">${esc(m.caption)}</div>`:''}${m.text?`<div class="body">${esc(m.text).replace(/\n/g,'<br>')}</div>`:''}
+ <div class="meta"><span>— ${esc(m.author)}</span><span>${fmtT(m.createdAt)}</span></div>
+ <div class="rx">${EMO.map(e=>{const n=m.reactions[e]||0,on=me&&m.reactedBy.includes(me.id+'|'+e);return `<button class="${on?'on':''}" ${wallLocked||!me?'disabled':''} onclick="react('${m.id}','${e}')">${e}${n?` ${n}`:''}</button>`}).join('')}${m.userId===me?.id&&!wallLocked?`<button title="Delete" onclick="delMem('${m.id}')">🗑</button>`:''}</div>${top?'<div class="hand" style="text-align:center;color:var(--burnt)">★ most loved</div>':''}</div>`}
+function lightbox(src){const m=document.createElement('div');m.className='modal';m.innerHTML=`<img src="${src}" style="max-width:95vw;max-height:92vh;border-radius:8px">`;m.onclick=()=>m.remove();document.body.append(m)}
+async function react(id,e){try{await api(`/memories/${id}/reactions`,'POST',{emoji:e});window.__refresh?.()}catch(er){toast(er.message,'err');window.__refresh?.()}}
+async function delMem(id){if(!confirm('Remove this memory?'))return;try{await api('/memories/'+id,'DELETE');toast('Removed','ok');window.__refresh?.()}catch(e){toast(e.message,'err')}}
+async function wallPage(id){
+ shell('<main><div class="spin"></div></main>');let data;
+ try{data=await api('/walls/'+id)}catch(e){if(e.status===401)return auth('login','#/wall/'+id);return shell(`<main><div class="panel"><h2>Private wall</h2><p>${esc(e.message)}</p><a class="btn" href="#/dashboard">My walls</a></div></main>`)}
+ if(data.wall.isLocked)return keepsake(id,data);
+ let w=data.wall,seen=new Set(data.memories.map(m=>m.id)),off=w.serverTime-Date.now(),mems=data.memories;
+ const mostRx=()=>{const t=[...mems].sort((a,b)=>b.reactionTotal-a.reactionTotal)[0];return t&&t.reactionTotal>1?t.id:null};
+ const draw=()=>{const tp=mostRx();$('#board').innerHTML=mems.length?[...mems].reverse().map((m,i)=>memCard(m,{top:m.id===tp,i})).join(''):'<div class="card" style="max-width:420px;margin:auto;text-align:center"><div class="ic">📌</div><h3>The wall is empty</h3><p>Pin the very first memory.</p></div>';$('#count').textContent=mems.length};
+ shell(`<main><div class="wallhead"><img class="cover" src="${w.coverImage||'data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10" fill="#ffb37a"/><text x="5" y="7" font-size="6" text-anchor="middle">🌅</text></svg>')}" alt="cover">
+  <div><div class="hand" style="font-size:22px;color:var(--burnt)">${esc(w.firstDay||'')} · created ${fmtT(w.createdAt)}</div><h1>${esc(w.title)}</h1><div style="font-size:18px;margin:4px 0">${esc(w.p1Name)} &amp; ${esc(w.p2Name)}</div><p style="margin:0;max-width:50ch">${esc(w.description)}</p>
+  <div class="row noprint" style="margin-top:12px"><span id="count">0</span>&nbsp;memories ${w.participantOneId===me.id?`<button class="btn sm ghost" id="inv">🔗 Copy invite link</button>`:''}<button class="btn sm ghost" id="share">↗ Share</button></div></div>
+  <div class="timer"><div class="hand" style="font-size:22px">wall locks in</div><div class="digits" id="cd"></div></div></div>
+  ${!w.participantTwoId?`<div class="card" style="margin-bottom:26px">⏳ Waiting for ${esc(w.p2Name)} to join — copy the invite link above and send it. You can already start pinning memories.</div>`:''}
+  <div class="board" id="board"></div><button class="btn fab" id="add">＋ Add a Memory</button></main>`);
+ draw();
+ const tick=()=>{let ms=w.lockAt-(Date.now()+off);if(ms<=0){clearTimers();toast('The wall just locked 🔒','');return wallLockedTransition(id)}const h=Math.floor(ms/36e5),m=Math.floor(ms/6e4)%60,s=Math.floor(ms/1e3)%60;$('#cd').innerHTML=[[h,'hours'],[m,'min'],[s,'sec']].map(([v,l])=>`<div class="d">${String(v).padStart(2,'0')}<small>${l}</small></div>`).join('')};
+ tick();timers.push(setInterval(tick,1000));
+ const refresh=async()=>{try{const d=await api('/walls/'+id);if(d.wall.isLocked)return wallLockedTransition(id);mems=d.memories;off=d.wall.serverTime-Date.now();w=d.wall;
+   const fresh=mems.filter(m=>!seen.has(m.id));fresh.forEach(m=>{seen.add(m.id);if(m.userId!==me.id)toast(`✨ ${m.author} pinned a new memory${m.caption?': '+m.caption:''}`)});draw()}catch(e){if(e.status===403||e.status===401)clearTimers()}};
+ window.__refresh=refresh;timers.push(setInterval(refresh,4000));
+ $('#inv')?.addEventListener('click',async()=>{const r=await api(`/walls/${id}/invite`);await copy(location.origin+'/'+r.invitePath)});
+ $('#share').onclick=()=>shareLink(w.title,location.origin+'/#/keepsake/'+id,'Public keepsake link (works once the wall locks)');
+ $('#add').onclick=()=>memoryModal(id,m=>{seen.add(m.id);refresh()})}
+async function wallLockedTransition(id){const o=document.createElement('div');o.className='modal';o.innerHTML='<div class="locked-badge" style="text-align:center;font-size:22px">🔒 Memory Wall Locked<br><small>Turning it into your keepsake…</small></div>';document.body.append(o);confetti();setTimeout(()=>{o.remove();window.__refresh=null;keepsake(id)},1800)}
+async function copy(t){try{await navigator.clipboard.writeText(t)}catch{const i=document.createElement('input');i.value=t;document.body.append(i);i.select();document.execCommand('copy');i.remove()}toast('Link copied! 🔗','ok')}
+function shareLink(title,url,note){if(navigator.share)navigator.share({title,text:'Our DAYONE story wall',url}).catch(()=>{});else copy(url)}
+function memoryModal(id,done){
+ let img=null,mood='';const m=document.createElement('div');m.className='modal';
+ m.innerHTML=`<form class="box"><h2>Add a memory</h2><div class="drop" style="margin:12px 0">📷 Drag &amp; drop a photo, or click<input type="file" accept="image/*" hidden></div>
+ <label>Caption</label><input name="caption" maxlength="120" placeholder="the exact moment we…"><label>Your memory</label><textarea name="text" rows="4" maxlength="1000" placeholder="What do you want to remember?"></textarea>
+ <label>Pick a sticker</label><div class="moods">${MOODS.map(e=>`<button type="button" data-e="${e}">${e}</button>`).join('')}</div><div class="err" id="me"></div>
+ <div class="row" style="margin-top:12px"><button class="btn" id="go">Pin it to the wall</button><button type="button" class="btn ghost" id="x">Cancel</button></div></form>`;
+ document.body.append(m);dropzone(m,d=>img=d);
+ m.onclick=e=>{if(e.target===m)m.remove()};$('#x',m).onclick=()=>m.remove();
+ m.querySelectorAll('.moods button').forEach(b=>b.onclick=()=>{mood=mood===b.dataset.e?'':b.dataset.e;m.querySelectorAll('.moods button').forEach(x=>x.classList.toggle('on',x.dataset.e===mood))});
+ $('form',m).onsubmit=async ev=>{ev.preventDefault();const b=$('#go',m);b.disabled=true;b.textContent='Pinning…';const f=Object.fromEntries(new FormData(ev.target));
+  try{const r=await api(`/walls/${id}/memories`,'POST',{text:f.text,caption:f.caption,mood,image:img});toast('Memory pinned 📌','ok');m.remove();done(r.memory)}catch(e){$('#me',m).textContent=e.message;b.disabled=false;b.textContent='Pin it to the wall';if(e.status===423){m.remove();wallLockedTransition(id)}}}}
+async function keepsake(id,pre){
+ if(!pre)shell('<main><div class="spin"></div></main>');clearTimers();let d;
+ try{d=await api(`/walls/${id}/keepsake`)}catch(e){return shell(`<main><div class="panel"><h2>Not ready yet</h2><p>${esc(e.message)}</p><a class="btn" href="#/wall/${id}">Back to wall</a></div></main>`)}
+ const w=d.wall,url=location.origin+'/#/keepsake/'+id;
+ shell(`<main><div class="locked-badge noprint" style="display:inline-block;margin-bottom:18px">🔒 Memory Wall Locked · ${fmtT(w.lockAt)}</div>
+ <div class="wallhead">${w.coverImage?`<img class="cover" src="${esc(w.coverImage)}" alt="">`:''}<div><div class="hand" style="font-size:24px;color:var(--burnt)">${esc(w.firstDay||'')}</div><h1>${esc(w.title)}</h1><div style="font-size:20px">${esc(w.p1Name)} &amp; ${esc(w.p2Name)}</div><p>${esc(w.description)}</p>
+ <div class="row noprint"><button class="btn sm" onclick="print()">⬇ Download PDF / Print</button><button class="btn sm ghost" onclick="copy('${url}')">🔗 Copy public link</button><button class="btn sm ghost" onclick="shareLink('${esc(w.title)}','${url}')">↗ Share</button></div></div></div>
+ <div class="stats"><div><b>${d.memories.length}</b>memories</div><div><b>${d.gallery.length}</b>photos</div><div><b>${d.memories.reduce((a,m)=>a+m.reactionTotal,0)}</b>reactions</div></div>
+ ${d.highlights.length?`<h2 style="margin:30px 0 16px">Highlight reel</h2><div class="board">${d.highlights.map((m,i)=>memCard(m,{wallLocked:true,top:i===0,i})).join('')}</div>`:''}
+ ${d.gallery.length?`<h2>Gallery</h2><div class="gal">${d.gallery.map(g=>`<img src="${esc(g.imageUrl)}" alt="${esc(g.caption)}" onclick="lightbox(this.src)">`).join('')}</div>`:''}
+ <h2>Timeline</h2><div class="timeline">${d.memories.map(m=>`<div data-m="${esc(m.mood||'•')}"><b>${fmtT(m.createdAt)}</b> · ${esc(m.author)}<br>${esc(m.caption||m.text||'📷')}</div>`).join('')||'<p>No memories were pinned.</p>'}</div>
+ <h2>All memories</h2><div class="board" style="margin-top:16px">${d.memories.map((m,i)=>memCard(m,{wallLocked:true,i})).join('')}</div><div class="final">${esc(d.message)}</div></main>`)}
+async function route(){
+ clearTimers();window.__refresh=null;const h=location.hash||'#/',p=h.split('/');
+ if(p[1]==='how')return;
+ try{
+  if(h==='#/'||h==='')return landing();
+  if(p[1]==='auth')return auth(p[2]==='register'?'register':'login');
+  if(p[1]==='keepsake')return keepsake(p[2]);
+  if(p[1]==='join')return join(p[2],p[3]);
+  if(!me){location.hash='#/auth/login';return}
+  if(p[1]==='dashboard')return dashboard();
+  if(p[1]==='create')return create();
+  if(p[1]==='wall')return wallPage(p[2]);
+  landing()
+ }catch(e){toast(e.message,'err')}}
+window.addEventListener('hashchange',()=>{if(location.hash==='#how')return;window.scrollTo(0,0);route()});
+(async()=>{try{me=(await api('/auth/me')).user}catch{}route()})();
+</script></body></html>

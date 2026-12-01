@@ -1,0 +1,1 @@
+{"name":"dayone","version":"1.0.0","description":"DAYONE – 24-Hour Story Wall","type":"module","scripts":{"start":"node server.js","test":"node test.js"},"engines":{"node":">=22.13"}}
